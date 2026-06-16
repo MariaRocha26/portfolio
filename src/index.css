@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   THEME TOKENS (Tailwind v4 — generates bg-bg, text-accent-primary, etc.)
+   ============================================================ */
+@theme {
+  --color-bg: #0a0a0f;
+  --color-surface: #12121a;
+  --color-accent-primary: #c084fc;
+  --color-accent-secondary: #38bdf8;
+  --color-text-primary: #f1f0f5;
+  --color-text-muted: #6b6980;
+
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* keyframes available as animate-* utilities */
+  --animate-blink: blink 1s steps(1) infinite;
+  --animate-pulse-dot: pulse-dot 2s var(--ease-smooth) infinite;
+  --animate-float: float 6s var(--ease-smooth) infinite;
+  --animate-spin-slow: spin 28s linear infinite;
+  --animate-spin-med: spin 20s linear infinite reverse;
+  --animate-spin-fast: spin 14s linear infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.7);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* fixed radial accent glow behind everything */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(720px 520px at 70% -10%, rgba(192, 132, 252, 0.16), transparent 60%),
+    radial-gradient(640px 480px at 12% 8%, rgba(56, 189, 248, 0.1), transparent 55%);
+}
+
+::selection {
+  background: rgba(192, 132, 252, 0.35);
+  color: #fff;
+}
+
+/* thin violet scrollbar for the mobile project carousel */
+.scroll-violet {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(192, 132, 252, 0.4) transparent;
+}
+.scroll-violet::-webkit-scrollbar {
+  height: 6px;
+}
+.scroll-violet::-webkit-scrollbar-thumb {
+  background: rgba(192, 132, 252, 0.4);
+  border-radius: 999px;
+}
+
+/* ============================================================
+   DECORATIVE HERO ART (orbits) — clearer as plain CSS than utilities
+   ============================================================ */
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-image:
+    linear-gradient(rgba(192, 132, 252, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(192, 132, 252, 0.1) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(circle at center, #000 38%, transparent 72%);
+  mask-image: radial-gradient(circle at center, #000 38%, transparent 72%);
+}
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+}
+.orbit > .node {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
